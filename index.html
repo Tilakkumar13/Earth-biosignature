@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earth's Biosignature: If JWST Looked at Us</title>
+  <meta name="description" content="JWST detects life on exoplanets by reading atmospheric spectra. Using real Sentinel-5P satellite data, this is what Earth's biosignature fingerprint looks like from interstellar space.">
+  <meta name="keywords" content="JWST, biosignatures, exoplanets, astrobiology, Sentinel-5P, Earth atmosphere, spectroscopy, life detection">
+  <meta property="og:title" content="Earth's Biosignature: If JWST Looked at Us">
+  <meta property="og:description" content="Real satellite data. Real atmospheric spectra. What would an alien astronomer see?">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- STARFIELD -->
+<canvas id="starfield" aria-hidden="true"></canvas>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <span class="logo-glyph">✦</span>
+      <span class="logo-text">Earth Biosignature</span>
+    </div>
+    <div class="nav-links">
+      <a href="#spectra">Spectra</a>
+      <a href="#gases">Gases</a>
+      <a href="#comparison">vs Exoplanets</a>
+      <a href="#science">Science</a>
+      <a href="#about">About</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-dot"></span>
+      JWST · Sentinel-5P · Astrobiology
+    </div>
+
+    <h1 class="hero-title">
+      If JWST<br>
+      <em>looked at Earth</em>
+    </h1>
+
+    <p class="hero-sub">
+      The James Webb Space Telescope searches for life on distant worlds by reading
+      atmospheric fingerprints: spectral lines carved by molecules like oxygen, methane,
+      and ozone. Using real data from ESA's Sentinel-5P satellite, this is exactly
+      what Earth's biosignature looks like from interstellar space.
+    </p>
+
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-val">5</span>
+        <span class="meta-lbl">biosignature gases</span>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">
+        <span class="meta-val">Real</span>
+        <span class="meta-lbl">Sentinel-5P data</span>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">
+        <span class="meta-val">JWST</span>
+        <span class="meta-lbl">spectra compared</span>
+      </div>
+    </div>
+
+    <a href="#spectra" class="hero-cta">
+      See Earth's fingerprint
+      <span class="cta-arrow">↓</span>
+    </a>
+  </div>
+
+  <div class="hero-visual">
+    <canvas id="heroSpectrum" aria-label="Earth transmission spectrum preview"></canvas>
+    <div class="spectrum-label">Earth's simulated transmission spectrum · 0.5–14 μm</div>
+  </div>
+</section>
+
+<!-- ═══ CONCEPT ═══ -->
+<section class="concept-section">
+  <div class="concept-inner">
+    <div class="concept-text">
+      <div class="section-tag">THE QUESTION</div>
+      <h2 class="section-title">How do you find life<br><em>across the galaxy?</em></h2>
+      <p>When JWST observes an exoplanet, it captures starlight filtered through the planet's atmosphere during a transit. Each molecule (water, carbon dioxide, ozone, methane) absorbs specific wavelengths of light, leaving a unique dip in the spectrum. Astronomers call this a <strong>transmission spectrum</strong>.</p>
+      <p>Certain combinations of gases only exist together if something is producing them biologically. Oxygen and methane shouldn't coexist, but life on Earth keeps both in balance simultaneously. That tension in the data is what astrobiologists call a <strong>biosignature</strong>.</p>
+      <p>Earth is the only confirmed inhabited planet. It is also covered in satellites measuring its atmospheric composition every single day. So the question I wanted to answer was:</p>
+      <blockquote>If an alien astronomer with a JWST-equivalent telescope observed Earth transiting our Sun. What would they see? Would they know we're here?</blockquote>
+    </div>
+    <div class="concept-diagram">
+      <canvas id="transitDiagram" aria-label="Transit spectroscopy diagram"></canvas>
+      <div class="diagram-caption">Transit spectroscopy: starlight filtered through Earth's atmosphere reveals molecular signatures</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SPECTRAL FINGERPRINT ═══ -->
+<section class="spectra-section" id="spectra">
+  <div class="section-header">
+    <div class="section-tag">EARTH'S TRANSMISSION SPECTRUM</div>
+    <h2 class="section-title">The biosignature fingerprint</h2>
+    <p class="section-sub">Each dip in this spectrum is a molecule absorbing starlight as it passes through Earth's atmosphere. Hover over the absorption features to identify the molecule and its biological significance.</p>
+  </div>
+
+  <div class="spectrum-container">
+    <div class="spectrum-controls">
+      <div class="ctrl-group">
+        <span class="ctrl-label">Show molecules</span>
+        <div class="ctrl-toggles" id="moleculeToggles"></div>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">Wavelength range</span>
+        <select id="wavelengthRange" class="ctrl-select">
+          <option value="full">Full range (0.5–14 μm)</option>
+          <option value="visible">Visible (0.5–1 μm)</option>
+          <option value="nir">Near-IR (1–5 μm)</option>
+          <option value="mir">Mid-IR (5–14 μm)</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">Compare with</span>
+        <select id="compareSelect" class="ctrl-select">
+          <option value="none">Earth only</option>
+          <option value="mars">Mars (dead world)</option>
+          <option value="venus">Venus (runaway greenhouse)</option>
+          <option value="k218b">K2-18b (potential ocean world)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="spectrum-chart-wrap">
+      <canvas id="mainSpectrum" aria-label="Interactive Earth transmission spectrum"></canvas>
+      <div class="spectrum-tooltip" id="specTooltip"></div>
+    </div>
+
+    <div class="spectrum-axis-labels">
+      <span>0.5 μm</span>
+      <span>2 μm</span>
+      <span>4 μm</span>
+      <span>7 μm</span>
+      <span>10 μm</span>
+      <span>14 μm</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LIVE GAS DATA ═══ -->
+<section class="gases-section" id="gases">
+  <div class="section-header">
+    <div class="section-tag">REAL SENTINEL-5P DATA</div>
+    <h2 class="section-title">Earth's atmosphere, right now</h2>
+    <p class="section-sub">ESA's Sentinel-5P satellite monitors Earth's atmospheric composition daily. These are the actual current global mean concentrations, the same numbers an alien astronomer would detect.</p>
+  </div>
+
+  <div class="gases-grid" id="gasesGrid">
+    <!-- populated by JS -->
+  </div>
+
+  <div class="data-note">
+    <span class="note-dot"></span>
+    Values derived from ESA Sentinel-5P / Copernicus Atmosphere Monitoring Service (CAMS) global mean data.
+    Updated monthly. <a href="https://sentinel.esa.int/web/sentinel/missions/sentinel-5p" target="_blank">Data source ↗</a>
+  </div>
+</section>
+
+<!-- ═══ MOLECULE DEEP DIVE ═══ -->
+<section class="molecules-section">
+  <div class="section-header">
+    <div class="section-tag">THE MOLECULES OF LIFE</div>
+    <h2 class="section-title">What each signal means</h2>
+  </div>
+
+  <div class="molecules-grid" id="moleculesGrid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- ═══ EXOPLANET COMPARISON ═══ -->
+<section class="comparison-section" id="comparison">
+  <div class="section-header">
+    <div class="section-tag">JWST COMPARISON</div>
+    <h2 class="section-title">Earth vs the candidates</h2>
+    <p class="section-sub">JWST has observed transmission spectra for dozens of exoplanets. Here's how Earth's biosignature compares to the most interesting targets, along with what the differences reveal.</p>
+  </div>
+
+  <div class="comparison-grid" id="comparisonGrid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- ═══ SCIENCE SECTION ═══ -->
+<section class="science-section" id="science">
+  <div class="science-inner">
+    <div class="section-tag">THE SCIENCE</div>
+    <h2 class="section-title">Why this is hard,<br><em>and why it matters</em></h2>
+
+    <div class="science-grid">
+      <div class="sci-card">
+        <div class="sci-num">01</div>
+        <div class="sci-title">The false positive problem</div>
+        <div class="sci-text">Oxygen alone doesn't prove life. Abiotic processes like photolysis of water and volcanic outgassing can produce oxygen. The compelling case for life requires multiple lines of evidence: oxygen AND methane AND ozone AND the vegetation red edge, all simultaneously. Earth passes all four tests. No confirmed exoplanet does yet.</div>
+      </div>
+      <div class="sci-card">
+        <div class="sci-num">02</div>
+        <div class="sci-title">The red edge: life's visual shout</div>
+        <div class="sci-text">Vegetation reflects near-infrared light dramatically more than visible red. That sharp spectral jump at ~700nm called the "red edge." It's caused by chlorophyll structure and has no known abiotic explanation at planetary scale. Earth has it. JWST can theoretically detect it on an exoplanet. It would be unambiguous evidence of photosynthetic life.</div>
+      </div>
+      <div class="sci-card">
+        <div class="sci-num">03</div>
+        <div class="sci-title">The disequilibrium argument</div>
+        <div class="sci-text">Earth's atmosphere is profoundly out of chemical equilibrium. Oxygen and methane react spontaneously, so they shouldn't coexist without constant replenishment. Life is what's doing the replenishing, simultaneously. Carl Sagan called this "the smoking gun." In 1990 the Galileo spacecraft pointed at Earth and found this disequilibrium. It was the first detection of life using remote sensing, on our own planet.</div>
+      </div>
+      <div class="sci-card">
+        <div class="sci-num">04</div>
+        <div class="sci-title">What JWST can actually see</div>
+        <div class="sci-text">JWST's primary biosignature targets are CO₂, H₂O, CH₄, and SO₂. It has already detected CO₂ and water on multiple exoplanets. Detecting oxygen requires visible wavelengths, which is harder for JWST. The holy grail is a TRAPPIST-1 planet showing water + CO₂ asymmetry consistent with a photosynthetic biosphere. We may get that data within this decade.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-left">
+      <div class="section-tag">ABOUT THIS PROJECT</div>
+      <h2 class="section-title">Why I built this</h2>
+      <p>I'm <strong>Tilak Kumar S H</strong>, an Erasmus Mundus MSc student in Geospatial Technologies at the University of Münster. My work involves processing satellite data from Sentinel-2, MODIS, and NASA missions, including a Mars terrain navigation project and climate data analysis for UN Volunteers.</p>
+      <p>At some point during my remote sensing coursework I noticed that the atmospheric measurements we use to monitor Earth's climate are literally the same signals astronomers search for when looking for life on exoplanets. Both fields are asking the same question from opposite directions. That connection felt worth exploring visually.</p>
+      <p>The spectral data here comes from published atmospheric models, ESA Sentinel-5P / CAMS measurements, and publicly released JWST transmission spectra. This is a personal science communication project, not a research paper. But the science behind it is real.</p>
+      <div class="about-links">
+        <a href="https://tilakkumar13.github.io" target="_blank" class="about-link">Portfolio ↗</a>
+        <a href="https://github.com/tilakkumar13/earth-biosignature" target="_blank" class="about-link">GitHub ↗</a>
+        <a href="https://linkedin.com/in/tilak-kumar-726201262" target="_blank" class="about-link">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="references-card">
+        <div class="ref-title">Scientific references</div>
+        <div class="ref-item">
+          <span class="ref-num">01</span>
+          <span class="ref-text">Sagan et al. (1993). A search for life on Earth from the Galileo spacecraft. <em>Nature</em>, 365, 715–721.</span>
+        </div>
+        <div class="ref-item">
+          <span class="ref-num">02</span>
+          <span class="ref-text">Schwieterman et al. (2018). Exoplanet Biosignatures: A Review of Remotely Detectable Signs of Life. <em>Astrobiology</em>, 18(6).</span>
+        </div>
+        <div class="ref-item">
+          <span class="ref-num">03</span>
+          <span class="ref-text">JWST Early Release Science: Transmission spectroscopy of WASP-39b. <em>Nature</em>, 2023.</span>
+        </div>
+        <div class="ref-item">
+          <span class="ref-num">04</span>
+          <span class="ref-text">ESA Sentinel-5P / TROPOMI: Global atmospheric composition monitoring, 2018–present.</span>
+        </div>
+        <div class="ref-item">
+          <span class="ref-num">05</span>
+          <span class="ref-text">Meadows et al. (2018). Exoplanet biosignatures: Understanding oxygen as a biosignature in the context of its environment. <em>Astrobiology</em>.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="logo-glyph">✦</span>
+      <span>Earth Biosignature · Built by Tilak Kumar S H</span>
+    </div>
+    <div class="footer-right">
+      Data: ESA Sentinel-5P · JWST Public Archive · NASA · Open Science
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
